@@ -1,0 +1,36 @@
+#!/bin/sh
+set -eu
+
+find_windows_exe() {
+  name=$1
+  shift
+
+  if command -v "$name" >/dev/null 2>&1; then
+    command -v "$name"
+    return 0
+  fi
+
+  for path in "$@"; do
+    if [ -x "$path" ]; then
+      printf '%s\n' "$path"
+      return 0
+    fi
+  done
+
+  return 1
+}
+
+script='[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false; $clip = Get-Clipboard -Raw; if ($null -ne $clip) { [Console]::Out.Write($clip.Replace("`r`n", "`n").Replace("`r", "`n")) }'
+
+if powershell=$(find_windows_exe powershell.exe \
+  /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe); then
+  exec "$powershell" -NoLogo -NoProfile -NonInteractive -Command "$script"
+fi
+
+if pwsh=$(find_windows_exe pwsh.exe \
+  '/mnt/c/Program Files/PowerShell/7/pwsh.exe'); then
+  exec "$pwsh" -NoLogo -NoProfile -NonInteractive -Command "$script"
+fi
+
+printf 'wsl clipboard paste: powershell.exe not found\n' >&2
+exit 127

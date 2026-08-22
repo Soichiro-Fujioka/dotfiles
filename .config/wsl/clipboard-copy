@@ -1,0 +1,39 @@
+#!/bin/sh
+set -eu
+
+find_windows_exe() {
+  name=$1
+  shift
+
+  if command -v "$name" >/dev/null 2>&1; then
+    command -v "$name"
+    return 0
+  fi
+
+  for path in "$@"; do
+    if [ -x "$path" ]; then
+      printf '%s\n' "$path"
+      return 0
+    fi
+  done
+
+  return 1
+}
+
+if clip=$(find_windows_exe clip.exe \
+  /mnt/c/Windows/System32/clip.exe); then
+  exec "$clip"
+fi
+
+if powershell=$(find_windows_exe powershell.exe \
+  /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe); then
+  exec "$powershell" -NoLogo -NoProfile -NonInteractive -Command '$input | Set-Clipboard'
+fi
+
+if pwsh=$(find_windows_exe pwsh.exe \
+  '/mnt/c/Program Files/PowerShell/7/pwsh.exe'); then
+  exec "$pwsh" -NoLogo -NoProfile -NonInteractive -Command '$input | Set-Clipboard'
+fi
+
+printf 'wsl clipboard copy: Windows clipboard command not found\n' >&2
+exit 127

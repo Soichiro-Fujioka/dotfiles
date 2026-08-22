@@ -31,6 +31,27 @@ vim.opt.signcolumn = "yes"
 vim.opt.spelllang = { "en", "cjk" }
 vim.opt.clipboard = "unnamedplus"
 
+local wsl_clipboard_copy = vim.fn.expand("~/.config/wsl/clipboard-copy")
+local wsl_clipboard_paste = vim.fn.expand("~/.config/wsl/clipboard-paste")
+if
+  vim.fn.has("wsl") == 1
+  and vim.fn.filereadable(wsl_clipboard_copy) == 1
+  and vim.fn.filereadable(wsl_clipboard_paste) == 1
+then
+  vim.g.clipboard = {
+    name = "WslClipboard",
+    copy = {
+      ["+"] = { "sh", wsl_clipboard_copy },
+      ["*"] = { "sh", wsl_clipboard_copy },
+    },
+    paste = {
+      ["+"] = { "sh", wsl_clipboard_paste },
+      ["*"] = { "sh", wsl_clipboard_paste },
+    },
+    cache_enabled = 0,
+  }
+end
+
 -- vim.opt.conceallevel = 0
 -- vim.g.python3_host_prog = vim.env.PYENV_ROOT
 
