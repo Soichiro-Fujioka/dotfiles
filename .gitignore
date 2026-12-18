@@ -98,3 +98,6 @@ rest-client
 # claude
 .claude
 
+# antigravity
+.config/antigravity
+
