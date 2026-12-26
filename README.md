@@ -12,6 +12,7 @@
 - [wez/wezterm](https://github.com/wez/wezterm) - a GPU-accelerated cross-platform terminal emulator and multiplexer
 - [ghostty-org/ghostty](https://github.com/ghostty-org/ghostty) - a fast, feature-rich, and cross-platform terminal emulator
 - [alacritty/alacritty](https://github.com/alacritty/alacritty) - a cross-platform, GPU-accelerated terminal emulator
+- [microsoft/terminal](https://github.com/microsoft/terminal) - the modern terminal application for Windows
 - [x-motemen/ghq](https://github.com/x-motemen/ghq) - manage remote repository clones
 - [jdx/mise](https://github.com/jdx/mise) - a polyglot runtime and tool version manager
 - [dandavison/git-delta](https://github.com/dandavison/delta) - a git diff tools

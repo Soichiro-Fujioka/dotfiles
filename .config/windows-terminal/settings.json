@@ -1,0 +1,125 @@
+{
+  "$help": "https://aka.ms/terminal-documentation",
+  "$schema": "https://aka.ms/terminal-profiles-schema",
+  "actions": [
+    {
+      "command": "unbound",
+      "keys": "ctrl+n"
+    },
+    {
+      "command": "unbound",
+      "keys": "ctrl+t"
+    },
+    {
+      "command": "unbound",
+      "keys": "ctrl+f"
+    }
+  ],
+  "alwaysShowTabs": false,
+  "copyFormatting": "none",
+  "copyOnSelect": true,
+  "defaultProfile": "{f5ca0241-0d83-5c85-b1b8-44f56b837d7a}",
+  "keybindings": [
+    {
+      "id": "Terminal.CopyToClipboard",
+      "keys": "ctrl+c"
+    },
+    {
+      "id": "Terminal.PasteFromClipboard",
+      "keys": "ctrl+v"
+    },
+    {
+      "id": "Terminal.DuplicatePaneAuto",
+      "keys": "alt+shift+d"
+    }
+  ],
+  "newTabMenu": [
+    {
+      "type": "remainingProfiles"
+    }
+  ],
+  "profiles": {
+    "defaults": {
+      "bellStyle": "none",
+      "colorScheme": "TokyoNight Moon",
+      "cursorShape": "filledBox",
+      "font": {
+        "face": "UDEV Gothic 35NF",
+        "size": 11
+      },
+      "opacity": 80,
+      "useAcrylic": true
+    },
+    "list": [
+      {
+        "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+        "hidden": false,
+        "name": "Windows PowerShell"
+      },
+      {
+        "commandline": "%SystemRoot%\\System32\\cmd.exe",
+        "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+        "hidden": true,
+        "name": "\u30b3\u30de\u30f3\u30c9 \u30d7\u30ed\u30f3\u30d7\u30c8"
+      },
+      {
+        "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
+        "hidden": true,
+        "name": "Azure Cloud Shell",
+        "source": "Windows.Terminal.Azure"
+      },
+      {
+        "guid": "{f5ca0241-0d83-5c85-b1b8-44f56b837d7a}",
+        "hidden": false,
+        "name": "archlinux",
+        "source": "Microsoft.WSL"
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "background": "#031219",
+      "black": "#1b1d2b",
+      "blue": "#82aaff",
+      "brightBlack": "#444a73",
+      "brightBlue": "#82aaff",
+      "brightCyan": "#86e1fc",
+      "brightGreen": "#c3e88d",
+      "brightPurple": "#c099ff",
+      "brightRed": "#ff757f",
+      "brightWhite": "#c8d3f5",
+      "brightYellow": "#ffc777",
+      "cursorColor": "#c8d3f5",
+      "cyan": "#86e1fc",
+      "foreground": "#c8d3f5",
+      "green": "#c3e88d",
+      "name": "TokyoNight Moon",
+      "purple": "#c099ff",
+      "red": "#ff757f",
+      "selectionBackground": "#2d3f76",
+      "white": "#828bb8",
+      "yellow": "#ffc777"
+    }
+  ],
+  "showTabsInTitlebar": true,
+  "showTerminalTitleInTitlebar": true,
+  "theme": "Ghostty",
+  "themes": [
+    {
+      "name": "Ghostty",
+      "tab": {
+        "background": "terminalBackground",
+        "showCloseButton": "hover",
+        "unfocusedBackground": null
+      },
+      "tabRow": {
+        "background": "terminalBackground",
+        "unfocusedBackground": "terminalBackground"
+      },
+      "window": {
+        "applicationTheme": "dark"
+      }
+    }
+  ]
+}
