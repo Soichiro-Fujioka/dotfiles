@@ -24,12 +24,12 @@ script='[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding $false; 
 
 if powershell=$(find_windows_exe powershell.exe \
   /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe); then
-  exec "$powershell" -NoLogo -NoProfile -NonInteractive -Command "$script"
+  exec "$powershell" -NoLogo -NoProfile -NonInteractive -InputFormat None -Command "$script" </dev/null
 fi
 
 if pwsh=$(find_windows_exe pwsh.exe \
   '/mnt/c/Program Files/PowerShell/7/pwsh.exe'); then
-  exec "$pwsh" -NoLogo -NoProfile -NonInteractive -Command "$script"
+  exec "$pwsh" -NoLogo -NoProfile -NonInteractive -InputFormat None -Command "$script" </dev/null
 fi
 
 printf 'wsl clipboard paste: powershell.exe not found\n' >&2
