@@ -4,7 +4,7 @@ return {
     {
       "gf",
       function()
-        require("conform").format({ async = true, lsp_fallback = true })
+        require("conform").format({ async = true, lsp_format = "fallback" })
       end,
       mode = "",
       desc = "Format buffer",
@@ -19,15 +19,14 @@ return {
     },
     formatters = {
       prettier = {
-        command = "prettier",
-        args = { "--stdin-filepath", "$FILENAME" },
-        condition = function()
+        command = function()
           local local_prettier = "./node_modules/.bin/prettier"
           if vim.fn.filereadable(local_prettier) == 1 then
-            return { command = local_prettier }
+            return local_prettier
           end
-          return true -- use mason
+          return "prettier"
         end,
+        args = { "--stdin-filepath", "$FILENAME" },
       },
     },
   },

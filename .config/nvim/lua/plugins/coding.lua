@@ -1,10 +1,21 @@
 return {
   {
-    "hrsh7th/nvim-cmp",
-    dependencies = { "hrsh7th/cmp-emoji" },
-    ---@param opts cmp.ConfigSchema
+    "saghen/blink.cmp",
+    dependencies = { "moyiz/blink-emoji.nvim" },
     opts = function(_, opts)
-      table.insert(opts.sources, { name = "emoji" })
+      opts.sources = opts.sources or {}
+      opts.sources.default = opts.sources.default or { "lsp", "path", "snippets", "buffer" }
+      if not vim.tbl_contains(opts.sources.default, "emoji") then
+        table.insert(opts.sources.default, "emoji")
+      end
+      opts.sources.providers = vim.tbl_deep_extend("force", opts.sources.providers or {}, {
+        emoji = {
+          module = "blink-emoji",
+          name = "Emoji",
+          score_offset = 15,
+          opts = { insert = true },
+        },
+      })
     end,
   },
   {

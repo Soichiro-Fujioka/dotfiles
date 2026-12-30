@@ -1,8 +1,4 @@
 return {
-  -- {
-  --   "indent-blankline.nvim",
-  --   enabled = false,
-  -- },
   {
     "folke/noice.nvim",
     -- borrowed from https://github.com/craftzdog/dotfiles-public/blob/master/.config/nvim/lua/plugins/ui.lua
@@ -17,15 +13,6 @@ return {
         },
       })
     end,
-  },
-  {
-    "rcarriga/nvim-notify",
-    opts = {
-      background_colour = "#000000",
-      stages = "fade",
-      top_down = false,
-      timeout = 1000,
-    },
   },
   {
     "akinsho/bufferline.nvim",
@@ -46,86 +33,20 @@ return {
     },
   },
   {
-    "kazhala/close-buffers.nvim",
-    event = { "BufReadPre", "BufNewFile" },
+    "folke/snacks.nvim",
     keys = {
       {
         "<C-c>",
         function()
-          require("close_buffers").delete({ type = "hidden" })
+          for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+            if vim.bo[buf].buflisted and vim.fn.bufwinid(buf) == -1 then
+              Snacks.bufdelete.delete(buf)
+            end
+          end
         end,
-        desc = "Remove buffers",
+        desc = "Remove hidden buffers",
       },
     },
-  },
-  {
-    "nvimdev/dashboard-nvim",
-    event = "VimEnter",
-    opts = function(_, opts)
-      local logo = [[
-           /\_/\       /\_/\       /\_/\       /\_/\       /\_/\
-          ( o.o )     ( -.- )     ( ^.^ )     ( >.< )     ( =^= )
-           > ^ <       > ^ <       > ^ <       > ^ <       > ^ <
-        ┌─────────────────────────────────────────────────────────────┐
-        │                  NEOVIM IS MY BEST FRIEND                   │
-        └─────────────────────────────────────────────────────────────┘
-      ]]
-
-      logo = string.rep("\n", 18) .. logo .. "\n\n"
-      opts.config.header = vim.split(logo, "\n")
-      opts.config.center = {
-        {
-          action = "lua LazyVim.pick()()",
-          desc = " Find File",
-          icon = " ",
-          key = "f",
-        },
-        {
-          action = "ene | startinsert",
-          desc = " New File",
-          icon = " ",
-          key = "n",
-        },
-        {
-          action = 'lua LazyVim.pick("oldfiles")()',
-          desc = " Recent Files",
-          icon = " ",
-          key = "r",
-        },
-        {
-          action = 'lua LazyVim.pick("live_grep")()',
-          desc = " Find Text",
-          icon = " ",
-          key = "g",
-        },
-        {
-          action = "lua LazyVim.pick.config_files()()",
-          desc = " Config",
-          icon = " ",
-          key = "c",
-        },
-        {
-          action = "LazyExtras",
-          desc = " Lazy Extras",
-          icon = " ",
-          key = "x",
-        },
-        {
-          action = "Lazy",
-          desc = " Lazy",
-          icon = "󰒲 ",
-          key = "l",
-        },
-        {
-          action = function()
-            vim.api.nvim_input("<cmd>qa<cr>")
-          end,
-          desc = " Quit",
-          icon = " ",
-          key = "q",
-        },
-      }
-    end,
   },
   {
     "nvim-mini/mini.animate",
@@ -136,26 +57,6 @@ return {
       }
     end,
   },
-  -- {
-  --   "shellRaining/hlchunk.nvim",
-  --   event = { "BufReadPre", "BufNewFile" },
-  --   opts = {
-  --     chunk = {
-  --       enable = true,
-  --     },
-  --     indent = {
-  --       enable = true,
-  --       use_treesitter = true,
-  --     },
-  --     line_num = {
-  --       enable = true,
-  --       use_treesitter = true,
-  --     },
-  --     blank = {
-  --       enable = false,
-  --     },
-  --   },
-  -- },
   {
     "simeji/winresizer",
   },
@@ -174,20 +75,20 @@ return {
             a = { fg = "#b8bb26", bg = "#454634", gui = "bold" },
           },
           inactive = {
-            a = { fg = "d5c4a1", bg = "NONE" },
+            a = { fg = "#d5c4a1", bg = "NONE" },
             b = { fg = "#928374", bg = "NONE" },
             c = { fg = "#928374", bg = "NONE" },
           },
         },
-        sections = {
-          lualine_a = {
-            { "mode", separator = { left = "" }, right_padding = 2 },
-          },
-          lualine_z = {
-            function()
-              return " " .. os.date("%T")
-            end,
-          },
+      },
+      sections = {
+        lualine_a = {
+          { "mode", separator = { left = "" }, right_padding = 2 },
+        },
+        lualine_z = {
+          function()
+            return " " .. os.date("%T")
+          end,
         },
       },
       inactive_sections = {
@@ -201,42 +102,9 @@ return {
     },
   },
   {
-    "folke/zen-mode.nvim",
-    opts = {
-      window = {
-        width = 160,
-      },
-      wezterm = {
-        enabled = true,
-        -- can be either an absolute font size or the number of incremental steps
-        -- font = "+4", -- (10% increase per step)
-      },
-    },
-  },
-  {
     "brianhuster/live-preview.nvim",
     dependencies = {
-      "nvim-telescope/telescope.nvim",
-      "ibhagwan/fzf-lua",
-      "nvim-mini/mini.pick",
       "folke/snacks.nvim",
-    },
-  },
-  {
-    "3rd/image.nvim",
-    ft = { "markdown" },
-    opts = {
-      backend = "kitty",
-      processor = "magick_cli",
-      integrations = {
-        markdown = {
-          enabled = true,
-          clear_in_insert_mode = true,
-          only_render_image_at_cursor = false,
-          floating_windows = false,
-        },
-      },
-      max_height_window_percentage = 50,
     },
   },
 }

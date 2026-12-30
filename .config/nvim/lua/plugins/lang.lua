@@ -66,9 +66,14 @@ return {
         end
 
         local capabilities
-        local ok, cmp_nvim_lsp = pcall(require, "cmp_nvim_lsp")
-        if ok then
-          capabilities = cmp_nvim_lsp.default_capabilities()
+        local ok_blink, blink = pcall(require, "blink.cmp")
+        if ok_blink then
+          capabilities = blink.get_lsp_capabilities()
+        else
+          local ok_cmp, cmp_nvim_lsp = pcall(require, "cmp_nvim_lsp")
+          if ok_cmp then
+            capabilities = cmp_nvim_lsp.default_capabilities()
+          end
         end
 
         configured = true
